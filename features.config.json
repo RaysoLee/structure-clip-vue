@@ -1,0 +1,17 @@
+{
+  "customers": {
+    "customer_001": {
+      "name": "Enterprise Client",
+      "features": ["analytics", "crm", "reporting"]
+    },
+    "customer_002": {
+      "name": "Basic Client",
+      "features": ["analytics"]
+    },
+    "customer_003": {
+      "name": "Pro Client",
+      "features": ["analytics", "crm"]
+    }
+  },
+  "default": ["analytics"]
+}
