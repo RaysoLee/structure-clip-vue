@@ -1,5 +1,4 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { ENABLED_FEATURES } from '@/context/features'
 
 export interface ModuleConfig {
   path: string
@@ -7,31 +6,34 @@ export interface ModuleConfig {
   component: () => Promise<any>
 }
 
-const allModules: Record<string, ModuleConfig> = {
-  analytics: {
+// 使用条件编译，只在编译时包含启用的模块
+const moduleManifest: Record<string, ModuleConfig> = {}
+
+if (__FEATURE_ANALYTICS__) {
+  moduleManifest.analytics = {
     path: '/analytics',
     name: 'Analytics',
     component: () => import('@/modules/analytics/views/Index.vue')
-  },
-  crm: {
+  }
+}
+
+if (__FEATURE_CRM__) {
+  moduleManifest.crm = {
     path: '/crm',
     name: 'CRM',
     component: () => import('@/modules/crm/views/Index.vue')
-  },
-  reporting: {
+  }
+}
+
+if (__FEATURE_REPORTING__) {
+  moduleManifest.reporting = {
     path: '/reporting',
     name: 'Reporting',
     component: () => import('@/modules/reporting/views/Index.vue')
   }
 }
 
-export const moduleManifest: Record<string, ModuleConfig> = {}
-
-for (const feature of ENABLED_FEATURES) {
-  if (allModules[feature]) {
-    moduleManifest[feature] = allModules[feature]
-  }
-}
+export { moduleManifest }
 
 export function getModuleRoutes(enabledFeatures: string[]): RouteRecordRaw[] {
   return enabledFeatures

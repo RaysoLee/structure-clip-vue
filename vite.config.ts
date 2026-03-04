@@ -19,7 +19,11 @@ export default defineConfig({
   plugins: [vue()],
   define: {
     __ENABLED_FEATURES__: JSON.stringify(customerFeatures),
-    __CUSTOMER_ID__: JSON.stringify(customerId)
+    __CUSTOMER_ID__: JSON.stringify(customerId),
+    // 为每个功能添加条件编译标记
+    __FEATURE_ANALYTICS__: customerFeatures.includes('analytics'),
+    __FEATURE_CRM__: customerFeatures.includes('crm'),
+    __FEATURE_REPORTING__: customerFeatures.includes('reporting')
   },
   resolve: {
     alias: {
@@ -30,11 +34,6 @@ export default defineConfig({
     outDir: `dist/${customerId}`,
     sourcemap: false,
     emptyOutDir: true,
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true
-      }
-    }
+    minify: true
   }
 })
